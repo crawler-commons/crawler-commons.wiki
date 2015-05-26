@@ -22,11 +22,17 @@ Please ensure that the details in CHANGES.txt are accurate and that licensing et
 In all of the steps below, replace X.Y with the actual release number.
 
     % # change project version from X.Y-SNAPSHOT to X.Y
+    % git checkout master
     % vim pom.xml
     % mvn javadoc:javadoc
-    You may need to create the new javadoc/X.Y directory
-    % cp -r target/site/apidocs/ ../wiki/javadoc/X.Y/
-    % git add ../wiki/javadoc/X.Y/
+    % mkdir -p /tmp/javadoc/X.Y/
+    % cp -r target/site/apidocs/ /tmp/javadoc/X.Y/
+    % git checkout gh-pages
+    % git pull
+    % mv /tmp/javadoc/X.Y .
+    % git commit -a -m "X.Y Release Javadoc"
+    % git push
+    % git checkout master
     % git checkout -- pom.xml
     % mvn clean 
 
