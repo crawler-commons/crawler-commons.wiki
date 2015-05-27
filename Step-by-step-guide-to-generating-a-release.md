@@ -13,7 +13,7 @@ You may also be prompted for your password here.
 
 Non-core Documentation is Accurate
 
-    % cd trunk 
+    % git checkout master
 
 Please ensure that the details in CHANGES.txt are accurate and that licensing etc. is all accurate.
 
@@ -38,7 +38,7 @@ In all of the steps below, replace X.Y with the actual release number.
 
 # Prepare the Release Artifacts (Dry-Run)
 
-    % rm -rf ~/.m2/repository/com/google/code/crawler-commons/
+    % rm -rf ~/.m2/repository/com/github/crawler-commons/
     % mvn release:clean release:prepare -DdryRun=true 
 
 Executing the above makes life a breeze for us. It does the following:
@@ -46,7 +46,7 @@ Executing the above makes life a breeze for us. It does the following:
 * cleans out all previous release-related module directories
 * prepares us for a release, stating that this is a dryRun of the actual release. This gives us the opportunity to review the artifacts. 
 
-At this stage is it imperative to check the resulting artifacts as we wish to iron out any discrepancies at this stage.
+At this stage is it imperative to check the resulting artifacts as we wish to iron out any discrepancies.
 
 # Commit to Git & Tag
 
@@ -60,6 +60,9 @@ Before we commit the tag and set ourselves up for the next development drive, we
     % git add -A 
     % git commit -m "X.Y Release Javadoc"
     % cd trunk
+
+We now do the release proper.
+
     % mvn release:clean release:prepare 
 
 N.B. If the final command fails this may be due to non-interactive mode being activated in your local Git client. This can easily be overcome by explicitly passing in the -Dusername=${username} -Dpassword=${password} arguments to the command. Your username and password can be located within your GoogleCode? profile.
@@ -84,7 +87,7 @@ If this command fails, ensure that you have the sonatype server configuration wi
 
 # Close the Sonatype Staging Repository
 
-    % Browse to https://oss.sonatype.org/index.html and log in.
+    % Browse to [https://oss.sonatype.org/index.html] and log in.
     % Navigate to the Staging Repositories side tab and locate the stating release.
     % Close the repository so that others can view and review it. 
 
