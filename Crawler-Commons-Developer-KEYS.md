@@ -26,16 +26,16 @@ We strongly recommend you verify your downloads with at least both PGP and MD5. 
 The PGP signatures can be verified using PGP or GPG. First download the [KEYS](https://github.com/crawler-commons/crawler-commons/blob/master/KEYS) as well as the asc signature file for the relevant distribution.
 ```
 $ gpg --import KEYS
-$ gpg --verify apache-gora-X.Y.Z-src.tar.gz.asc
+$ gpg --verify crawler-commons-0.6.jar.asc
 ```
 
 ## MD5 Signature
 
 Alternatively, you can verify the MD5 signature on the files. A unix program called md5 or md5sum is included in many unix distributions.
 ```
-$ md5sum apache-gora-X.Y.Z-src.tar.gz
+$ md5sum crawler-commons-0.6.jar
 ```
 or if you are on Mac OSX you can do
 ```
-$ md5 apache-gora-X.Y.Z-src.tar.gz
+$ md5 crawler-commons-0.6.jar
 ```
