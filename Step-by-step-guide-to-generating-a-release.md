@@ -11,11 +11,23 @@ It is pretty small (< 1/2 GB) and this saves time later on. The following comman
 
 You may also be prompted for your password here.
 
-Non-core Documentation is Accurate
+Make sure you're on the right branch (master)
 
     % git checkout master
 
-Please ensure that the details in CHANGES.txt are accurate and that licensing etc. is all accurate.
+# Check/Update CHANGES.txt
+
+Please ensure that the details in CHANGES.txt are accurate.
+
+You can see a list of issues tagged for a given release via this URL (update the version number)
+
+    https://github.com/crawler-commons/crawler-commons/milestones/crawler-commons-0.7
+
+You can also list all commits since a given tag using this git command (again, update the version number):
+
+    git rev-list crawler-commons-0.6^..HEAD --pretty
+
+Then edit the header for the top-most list of changes (which will say something like "Current Development 0.7-SNAPSHOT (yyyy-mm-dd)") to have the correct release number and date, and commit that change.
 
 # Generate Release Javadoc
 
@@ -101,6 +113,14 @@ If this command fails, ensure that you have the sonatype server configuration wi
 
     % Click on the Administer link
     % Update the *User Documentation* section to link to the new Javadoc index.html file, e.g. * [http://crawler-commons.googlecode.com/svn/wiki/javadoc/0.5/index.html Javadoc] 
+
+# Update CHANGES.txt
+
+Create a new "current release" block at the top of the file, which will say something like:
+
+    Current Development 0.7-SNAPSHOT (yyyy-mm-dd)
+
+And then commit this to the master branch.
 
 # Publicize
 
