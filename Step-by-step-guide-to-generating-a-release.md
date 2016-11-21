@@ -29,6 +29,12 @@ You can also list all commits since a given tag using this git command (again, u
 
 Then edit the header for the top-most list of changes (which will say something like "Current Development 0.7-SNAPSHOT (yyyy-mm-dd)") to have the correct release number and date, and commit that change.
 
+# Check formatting 
+
+`mvn java-formatter:format`
+
+then commit if necessary.
+
 # Generate Release Javadoc
 
 In all of the steps below, replace X.Y with the actual release number.
