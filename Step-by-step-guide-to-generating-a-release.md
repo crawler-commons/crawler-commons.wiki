@@ -35,25 +35,6 @@ Then edit the header for the top-most list of changes (which will say something 
 
 then commit if necessary.
 
-# Generate Release Javadoc
-
-In all of the steps below, replace X.Y with the actual release number.
-
-    % # change project version from X.Y-SNAPSHOT to X.Y
-    % git checkout master
-    % vim pom.xml
-    % mvn javadoc:javadoc
-    % mkdir -p /tmp/javadoc/X.Y/
-    % cp -r target/site/apidocs/ /tmp/javadoc/X.Y/
-    % git checkout gh-pages
-    % git pull
-    % mv /tmp/javadoc/X.Y .
-    % git commit -a -m "X.Y Release Javadoc"
-    % git push
-    % git checkout master
-    % git checkout -- pom.xml
-    % mvn clean 
-
 # Prepare the Release Artifacts (Dry-Run)
 
     % rm -rf ~/.m2/repository/com/github/crawler-commons/
@@ -66,19 +47,6 @@ Executing the above makes life a breeze for us. It does the following:
 
 At this stage is it imperative to check the resulting artifacts as we wish to iron out any discrepancies.
 
-# Commit to Git & Tag
-
-Before we commit the tag and set ourselves up for the next development drive, we want to commit the new Javadocs to Git.
-
-    % cd ../
-    You may wish to execute git status to ensure that all the files you wish are being committed
-    % find wiki/javadoc -name "*.html" | xargs -I filename svn propset svn:mime-type text/html filename
-    % find wiki/javadoc -name "*.gif" | xargs -I filename svn propset svn:mime-type image/gif filename
-    % find wiki/javadoc -name "*.css" | xargs -I filename svn propset svn:mime-type text/css filename
-    % git add -A 
-    % git commit -m "X.Y Release Javadoc"
-    % cd trunk
-
 We now do the release proper.
 
     % mvn release:clean release:prepare 
@@ -89,10 +57,11 @@ This will create and commit the release tag and bump the development version in 
 
 This will build the pom, jar, javadoc, signatures and sources, and push them to the Sonatype staging repository
 
-    % mvn release:perform 
+`mvn release:perform`
 
 If this command fails, ensure that you have the sonatype server configuration within your ~/.m2/settings.xml as follows
 
+```xml
     <settings>
       <servers>
       ...
@@ -102,23 +71,33 @@ If this command fails, ensure that you have the sonatype server configuration wi
           <password>${nexus_password}</password>
         </server>
       ...
+```
 
 # Close the Sonatype Staging Repository
-
-    % Browse to [https://oss.sonatype.org/index.html] and log in.
-    % Navigate to the Staging Repositories side tab and locate the stating release.
-    % Close the repository so that others can view and review it. 
+* Browse to [oss.sonatype.org](https://oss.sonatype.org/index.html) and log in.
+* Navigate to the Staging Repositories side tab and locate the staging release.
+* Close the repository so that others can view and review it. 
 
 # Hold a Community VOTE
+* Head over to the Crawer-Commons mailing list and create a thread which details the tag and staging release.
+* Collect votes, give it time to bake.
+* If all is good head back to the staging repository
 
-    % Head over to the Crawer Commons mailing list and create a thread which details the tag and staging release.
-    % Collect votes, give it time to bake.
-    % If all is good head back to the staging repository and Release the artifacts. 
+# Update the Javadoc
+Go back to the staging repository and download the jar containing the javadoc then:
 
-# Update the Javadoc link on the project main page
-
-    % Click on the Administer link
-    % Update the *User Documentation* section to link to the new Javadoc index.html file, e.g. * [http://crawler-commons.googlecode.com/svn/wiki/javadoc/0.5/index.html Javadoc] 
+```
+git checkout gh-pages
+git pull
+mkdir 0.8
+```
+extract the content of the jar in the newly created directory then
+```
+git add 0.8/
+git commit -m "javadoc 0.8"
+git push
+```
+You can then go back to the master branch and update the README so that it points to the location of the new Javadoc.
 
 # Update CHANGES.txt
 
@@ -134,4 +113,4 @@ Post to the crawler-commons list, as well as Nutch, Bixo, LinkedIn?, Twitter etc
 
 # Additional Information
 
-It is common for developers unfamiliar with staging, snapshot and release repositories to encounter difficulties when attempting to release artifacts. Much more information on the OSS Sonatype platform can be found here 
+It is common for developers unfamiliar with staging, snapshot and release repositories to encounter difficulties when attempting to release artifacts. Much more information on the OSS Sonatype platform can be found [here](http://central.sonatype.org/pages/apache-maven.html).
