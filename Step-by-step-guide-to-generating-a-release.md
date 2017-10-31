@@ -107,6 +107,12 @@ Create a new "current release" block at the top of the file, which will say some
 
 And then commit this to the master branch.
 
+# GitHub
+
+Close the previous milestone and open a new one in https://github.com/crawler-commons/crawler-commons/milestones.
+
+Draft a new release on https://github.com/crawler-commons/crawler-commons/releases, pointing at the tag created earlier in the process.
+
 # Publicize
 
 Post to the crawler-commons list, as well as Nutch, Bixo, LinkedIn?, Twitter etc.
