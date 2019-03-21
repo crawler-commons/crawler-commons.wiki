@@ -84,7 +84,9 @@ If this command fails, ensure that you have the sonatype server configuration wi
 * If all is good head back to the staging repository
 
 # Update the Javadoc
-Go back to the staging repository and download the jar containing the javadoc then:
+Go back to the staging repository and download the jar containing the javadoc. Click the _release_ button when that's done.
+
+Then back to the console:
 
 ```
 git checkout gh-pages
@@ -103,7 +105,7 @@ You can then go back to the master branch and update the README so that it point
 
 Create a new "current release" block at the top of the file, which will say something like:
 
-    Current Development 0.7-SNAPSHOT (yyyy-mm-dd)
+    Current Development x.x-SNAPSHOT (yyyy-mm-dd)
 
 And then commit this to the master branch.
 
