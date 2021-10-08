@@ -19,9 +19,12 @@ Make sure you're on the right branch (master)
 
 Please ensure that the details in CHANGES.txt are accurate.
 
-You can see a list of issues tagged for a given release via this URL (update the version number)
+You can see a list of issues tagged for a given release via this URL (replace `NN` by the version number)
 
-    https://github.com/crawler-commons/crawler-commons/milestones/crawler-commons-0.7
+    https://github.com/crawler-commons/crawler-commons/milestone/NN
+
+All milestones are listed on
+    https://github.com/crawler-commons/crawler-commons/milestones
 
 You can also list all commits since a given tag using this git command (again, update the version number):
 
@@ -72,6 +75,11 @@ If this command fails, ensure that you have the sonatype server configuration wi
         </server>
       ...
 ```
+
+In order to upload the release artifacts you need a sonatype account which is linked to the crawler-commons project:
+1. create a sonatype user account at https://issues.sonatype.org/
+2. ask to be added to the group by commenting on https://issues.sonatype.org/browse/OSSRH-15721. The addition needs to be confirmed by an existing crawler-commons project member.
+
 
 # Close the Sonatype Staging Repository
 * Browse to [oss.sonatype.org](https://oss.sonatype.org/index.html) and log in.
