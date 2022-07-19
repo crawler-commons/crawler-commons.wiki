@@ -40,7 +40,7 @@ then commit if necessary.
 
 # Prepare the Release Artifacts (Dry-Run)
 
-    % rm -rf ~/.m2/repository/com/github/crawler-commons/
+    % rm -rf ~/.m2/repository/com/github/crawler-commons/crawler-commons/
     % mvn release:clean release:prepare -DdryRun=true 
 
 Executing the above makes life a breeze for us. It does the following:
@@ -115,7 +115,7 @@ Create a new "current release" block at the top of the file, which will say some
 
     Current Development x.x-SNAPSHOT (yyyy-mm-dd)
 
-And then commit this to the master branch.
+And then commit this to the master branch. Make sure that this commit is on top of the commits created by `mvn:release` in the steps above. Push the commits on the master branch upstream, so that the development there can continue.
 
 # GitHub
 
