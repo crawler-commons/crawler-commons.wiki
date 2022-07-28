@@ -92,7 +92,9 @@ In order to upload the release artifacts you need a sonatype account which is li
 * If all is good head back to the staging repository
 
 # Update the Javadoc
-Go back to the staging repository and download the jar containing the javadoc. Click the _release_ button when that's done.
+Go back to the staging repository and download the jar containing the javadoc.
+
+Click the _release_ button when that's done. This will publish the artifacts to Maven central.
 
 Then back to the console:
 
@@ -108,6 +110,7 @@ git commit -m "javadoc 0.8"
 git push
 ```
 You can then go back to the master branch and update the README so that it points to the location of the new Javadoc.
+In the README also update the [News section](https://github.com/crawler-commons/crawler-commons#news) to include the latest release.
 
 # Update CHANGES.txt
 
