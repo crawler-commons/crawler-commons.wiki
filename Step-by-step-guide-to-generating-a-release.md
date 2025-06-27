@@ -1,4 +1,5 @@
 # Introduction 
+
 This page describes how to do a release of crawler-commons. As we are using pure Maven, it is drop dead easy :0). So hold on to your hats, here we go!
 
 # Details
@@ -7,13 +8,14 @@ First, checkout a fresh version of the ENTIRE Crawler-Commons Github repository
 
 It is pretty small (< 1/2 GB) and this saves time later on. The following command can be used:
 
-    % git clone https://github.com/crawler-commons/crawler-commons.git
+    git clone https://github.com/crawler-commons/crawler-commons.git
 
 You may also be prompted for your password here.
 
 Make sure you're on the right branch (master)
 
-    % git checkout master
+    git checkout master
+
 
 # Check/Update CHANGES.txt
 
@@ -32,35 +34,41 @@ You can also list all commits since a given tag using this git command (again, u
 
 Then edit the header for the top-most list of changes (which will say something like "Current Development 0.7-SNAPSHOT (yyyy-mm-dd)") to have the correct release number and date, and commit that change.
 
+
 # Check formatting 
 
-`mvn java-formatter:format`
+    mvn java-formatter:format
 
 then commit if necessary.
 
-# Prepare the Release Artifacts (Dry-Run)
 
-    % rm -rf ~/.m2/repository/com/github/crawler-commons/crawler-commons/
-    % mvn release:clean release:prepare -DdryRun=true 
+# Prepare the Release Artifacts
+
+    rm -rf ~/.m2/repository/com/github/crawler-commons/crawler-commons/
+
+    mvn release:clean release:prepare -DdryRun=true
 
 Executing the above makes life a breeze for us. It does the following:
 
 * cleans out all previous release-related module directories
 * prepares us for a release, stating that this is a dryRun of the actual release. This gives us the opportunity to review the artifacts. 
 
-At this stage is it imperative to check the resulting artifacts as we wish to iron out any discrepancies.
+At this stage it is imperative to check the resulting artifacts as we wish to iron out any discrepancies.
 
 We now do the release proper.
 
-    % mvn release:clean release:prepare 
+    mvn release:clean release:prepare
 
-N.B. If the final command fails this may be due to non-interactive mode being activated in your local Git client. This can easily be overcome by explicitly passing in the -Dusername=${username} -Dpassword=${password} arguments to the command. Your username and password can be located within your GoogleCode? profile.
+This will create and commit the release tag and bump the development version in the pom.xml file.
 
-This will create and commit the release tag and bump the development version in the pom.xml file. Build & Deploy to Sonatype
+N.B. If the final command fails this may be due to non-interactive mode being activated in your local Git client or Github authentication errors.
+
+
+# Build and Deploy to Sonatype
 
 This will build the pom, jar, javadoc, signatures and sources, and push them to the Sonatype staging repository
 
-`mvn release:perform`
+    mvn release:perform
 
 If this command fails, ensure that you have the sonatype server configuration within your ~/.m2/settings.xml as follows
 
@@ -69,29 +77,42 @@ If this command fails, ensure that you have the sonatype server configuration wi
       <servers>
       ...
         <server>
-          <id>sonatype-nexus-staging</id>
-          <username>${nexus_username}</username>
-          <password>${nexus_password}</password>
+          <id>central</id>
+          <!-- tokens (username and password) can be generated at
+               https://central.sonatype.com/account -->
+          <username>${central_username}</username>
+          <password>${central_password}</password>
         </server>
       ...
 ```
 
 In order to upload the release artifacts you need a sonatype account which is linked to the crawler-commons project:
-1. create a sonatype user account at https://issues.sonatype.org/
-2. ask to be added to the group by commenting on https://issues.sonatype.org/browse/OSSRH-15721. The addition needs to be confirmed by an existing crawler-commons project member.
+1. create a sonatype user account at https://central.sonatype.org/register/central-portal/
+2. ask to be added as a user to the namespace `com.github.crawler-commons` by ...?
+   Note: the old method - commenting on https://issues.sonatype.org/browse/OSSRH-15721 followed by confirmaton by an existing crawler-commons project member - is not possible anymore after the migration from OSSRH to Central, cf. [#510](https://github.com/crawler-commons/crawler-commons/issues/510).
+
+
+# Review and Publish the Deployment
+
+tbd. - after the move to Central Sonatype ([#510](https://github.com/crawler-commons/crawler-commons/issues/510)), also requires changes or obsoletes the following section(s).
+
+<https://central.sonatype.com/publishing/deployments>
 
 
 # Close the Sonatype Staging Repository
+
 * Browse to [oss.sonatype.org](https://oss.sonatype.org/index.html) and log in.
 * Navigate to the Staging Repositories side tab and locate the staging release.
 * Close the repository so that others can view and review it. 
 
 # Hold a Community VOTE
+
 * Head over to the Crawer-Commons mailing list and create a thread which details the tag and staging release.
 * Collect votes, give it time to bake.
 * If all is good head back to the staging repository
 
 # Update the Javadoc
+
 Go back to the staging repository and download the jar containing the javadoc.
 
 Click the _release_ button when that's done. This will publish the artifacts to Maven central.
@@ -101,12 +122,12 @@ Then back to the console:
 ```
 git checkout gh-pages
 git pull
-mkdir 0.8
+mkdir 1.5
 ```
 extract the content of the jar in the newly created directory then
 ```
-git add 0.8/
-git commit -m "javadoc 0.8"
+git add 1.5/
+git commit -m "javadoc 1.5"
 git push
 ```
 You can then go back to the master branch and update the README so that it points to the location of the new Javadoc.
@@ -128,8 +149,8 @@ Draft a new release on https://github.com/crawler-commons/crawler-commons/releas
 
 # Publicize
 
-Post to the crawler-commons list, as well as Nutch, Bixo, LinkedIn?, Twitter etc.
+Post to the crawler-commons list, as well as Nutch, StormCrawler, LinkedIn?, BlueSky, etc.
 
 # Additional Information
 
-It is common for developers unfamiliar with staging, snapshot and release repositories to encounter difficulties when attempting to release artifacts. Much more information on the OSS Sonatype platform can be found [here](http://central.sonatype.org/pages/apache-maven.html).
+It is common for developers unfamiliar with staging, snapshot and release repositories to encounter difficulties when attempting to release artifacts. Much more information on the Sonatype Central Portal can be found [here](https://central.sonatype.org/publish/publish-portal-maven/).
