@@ -96,30 +96,31 @@ In order to upload the release artifacts you need a sonatype account which is li
    Note: the old method - commenting on https://issues.sonatype.org/browse/OSSRH-15721 followed by confirmaton by an existing crawler-commons project member - is not possible anymore after the migration from OSSRH to Central, cf. [#510](https://github.com/crawler-commons/crawler-commons/issues/510).
 
 
-# Review and Publish the Deployment
+# Review the Deployment
 
-tbd. - after the move to Central Sonatype ([#510](https://github.com/crawler-commons/crawler-commons/issues/510)), also requires changes or obsoletes the following section(s).
+> Note: with the move to Central Sonatype ([#510](https://github.com/crawler-commons/crawler-commons/issues/510)), this and the following sections have changed.
 
-<https://central.sonatype.com/publishing/deployments>
+Go to <https://central.sonatype.com/publishing/deployments> and verify whether the deployment has succeeded.
 
+You might also download the artifacts and inspect them, verify the checksums, etc.
 
-# Close the Sonatype Staging Repository
-
-* Browse to [oss.sonatype.org](https://oss.sonatype.org/index.html) and log in.
-* Navigate to the Staging Repositories side tab and locate the staging release.
-* Close the repository so that others can view and review it. 
+Note that the unpublished deployment is private and cannot be viewed by other committers.
 
 # Hold a Community VOTE
 
+> tbd. - how to do a community vote on a deployment which is not publicly visible?
+
 * Head over to the Crawer-Commons mailing list and create a thread which details the tag and staging release.
 * Collect votes, give it time to bake.
-* If all is good head back to the staging repository
+* If all is good head back to the staging deployment
 
 # Update the Javadoc
 
-Go back to the staging repository and download the jar containing the javadoc.
+Go back to the yet unpublished [deployment](https://central.sonatype.com/publishing/deployments) and download the jar containing the javadoc.
 
-Click the _release_ button when that's done. This will publish the artifacts to Maven central.
+# Publish the Deployment
+
+Click the _Publish_ button when the previous steps are done. This will publish the artifacts to Maven central.
 
 Then back to the console:
 
@@ -128,14 +129,19 @@ git checkout gh-pages
 git pull
 mkdir 1.5
 ```
-extract the content of the jar in the newly created directory then
+
+Extract the content of the jar in the newly created directory, add the files and commit:
 ```
+unzip -d 1.5 .../path-to-crawler-commons-1.5-artifacts/crawler-commons-1.5-javadoc.jar
+
 git add 1.5/
-git commit -m "javadoc 1.5"
+git commit -m "Javadoc 1.5"
 git push
 ```
+
 You can then go back to the master branch and update the README so that it points to the location of the new Javadoc.
 In the README also update the [News section](https://github.com/crawler-commons/crawler-commons#news) to include the latest release.
+
 
 # Update CHANGES.txt
 
@@ -147,13 +153,13 @@ And then commit this to the master branch. Make sure that this commit is on top 
 
 # GitHub
 
-Close the previous milestone and open a new one in https://github.com/crawler-commons/crawler-commons/milestones.
+Close the previous milestone and open a new one in <https://github.com/crawler-commons/crawler-commons/milestones>.
 
-Draft a new release on https://github.com/crawler-commons/crawler-commons/releases, pointing at the tag created earlier in the process.
+Draft a new release on <https://github.com/crawler-commons/crawler-commons/releases>, pointing at the tag created earlier in the process.
 
 # Publicize
 
-Post to the crawler-commons list, as well as Nutch, StormCrawler, LinkedIn?, BlueSky, etc.
+Post to the [Crawler-Commons mailing list](https://groups.google.com/u/1/g/crawler-commons), as well as Nutch, StormCrawler, LinkedIn?, BlueSky, etc.
 
 # Additional Information
 
