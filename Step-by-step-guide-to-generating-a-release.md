@@ -83,7 +83,7 @@ If this command fails, ensure that you have the sonatype server configuration wi
         <server>
           <id>central</id>
           <!-- tokens (username and password) can be generated at
-               https://central.sonatype.com/account -->
+               https://central.sonatype.com/usertoken -->
           <username>${central_username}</username>
           <password>${central_password}</password>
         </server>
@@ -139,8 +139,10 @@ git commit -m "Javadoc 1.5"
 git push
 ```
 
-You can then go back to the master branch and update the README so that it points to the location of the new Javadoc.
-In the README also update the [News section](https://github.com/crawler-commons/crawler-commons#news) to include the latest release.
+You can then go back to the master branch and update the README:
+- Add a link to the location of the new Javadoc.
+- Update the version number in the code snippets for using crawler-commons as a Maven and Gradle dependency.
+- Update the [News section](https://github.com/crawler-commons/crawler-commons#news) to include the latest release.
 
 
 # Update CHANGES.txt
